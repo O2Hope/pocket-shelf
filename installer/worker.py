@@ -1,8 +1,7 @@
-"""Private, single-request Windows adapter for custom-install 2.1."""
+"""Private, single-request adapter for custom-install 2.1."""
 import base64
 import hashlib
 import json
-import msvcrt
 import os
 from pathlib import Path
 import re
@@ -13,11 +12,20 @@ import tempfile
 import uuid
 
 import custominstall as ci
-import win32crypt
+if os.name == "nt":
+    import msvcrt
+    import win32crypt
+else:
+    import fcntl
+    from Cryptodome.Cipher import AES
+    if sys.platform == "darwin":
+        from keyring.backends.macOS import Keyring as Vault
+    else:
+        from keyring.backends.SecretService import Keyring as Vault
 
 ASSETS = Path(getattr(sys, "_MEIPASS", ci.script_dir))
 ci.script_dir = str(ASSETS)
-FUSE = ASSETS / "bin/save3ds_fuse.exe"
+FUSE = ASSETS / "bin" / ("save3ds_fuse.exe" if os.name == "nt" else "save3ds_fuse")
 FINAL = ASSETS / "custom-install-finalize.3dsx"
 
 
@@ -50,6 +58,21 @@ def unique(parent):
     return matches[0]
 
 
+def vault_key(profile, create):
+    service = "app.pocketshelf.desktop"
+    try:
+        vault = Vault()
+        key = vault.get_password(service, profile.name)
+        if not key and create:
+            key = base64.b64encode(os.urandom(32)).decode()
+            vault.set_password(service, profile.name, key)
+        if key:
+            return base64.b64decode(key, validate=True)
+    except Exception:
+        raise Problem("Unlock your system keyring before setting up or using a profile.")
+    raise Problem("Profile key missing. Update the profile with your original console files.")
+
+
 def credentials(profile, folder, temp):
     if folder:
         data = {}
@@ -60,10 +83,21 @@ def credentials(profile, folder, temp):
             require(source.is_file() and 0 < source.stat().st_size <= 4194304,
                     "Choose a folder with this console’s boot9.bin and movable.sed.")
             data[name] = base64.b64encode(source.read_bytes()).decode()
-        protected = win32crypt.CryptProtectData(json.dumps(data).encode(), None, None, None, None, 1)
+        raw = json.dumps(data).encode()
+        if os.name == "nt":
+            protected = win32crypt.CryptProtectData(raw, None, None, None, None, 1)
+        else:
+            cipher = AES.new(vault_key(profile, True), AES.MODE_GCM, nonce=os.urandom(12))
+            encrypted, tag = cipher.encrypt_and_digest(raw)
+            protected = cipher.nonce + tag + encrypted
     else:
         protected = profile.read_bytes()
-        data = json.loads(win32crypt.CryptUnprotectData(protected, None, None, None, 1)[1])
+        if os.name == "nt":
+            raw = win32crypt.CryptUnprotectData(protected, None, None, None, 1)[1]
+        else:
+            cipher = AES.new(vault_key(profile, False), AES.MODE_GCM, nonce=protected[:12])
+            raw = cipher.decrypt_and_verify(protected[28:], protected[12:28])
+        data = json.loads(raw)
     for name in ("boot9.bin", "movable.sed", "seeddb.bin"):
         if name in data:
             (temp / name).write_bytes(base64.b64decode(data[name]))
@@ -74,7 +108,7 @@ def database(sd, temp):
     with tempfile.TemporaryDirectory(dir=temp) as out:
         result = subprocess.run([FUSE, "-b", temp / "boot9.bin", "-m", temp / "movable.sed",
                                  "--sd", sd, "--db", "sdtitle", out, "-x"],
-                                capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+                                capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         require(result.returncode == 0, "Cannot read the SD title database. Check the profile and card.")
         return {f.name.lower() for f in Path(out).iterdir()}
 
@@ -113,7 +147,7 @@ def partial_manifest(folder):
 
     def visit(path):
         info = path.lstat()
-        if info.st_file_attributes & 0x400:  # Windows reparse point
+        if path.is_symlink() or getattr(info, "st_file_attributes", 0) & 0x400:  # Windows reparse point
             raise Problem("Unexpected link in a temporary folder. Leave the card unchanged.")
         name = path.relative_to(folder).as_posix()
         if path.is_dir():
@@ -411,13 +445,16 @@ def io_message(error):
 
 
 def run(req):
-    # A worker may still be writing after its parent crashes. Windows releases the lock on exit.
+    # A worker may still be writing after its parent crashes. The OS releases the lock on exit.
     data = Path(req["data"])
     data.mkdir(parents=True, exist_ok=True)
     with (data / "worker.lock").open("a+b") as lock:
         lock.seek(0)
         try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            if os.name == "nt":
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             raise Problem("Another SD job is running. Leave the card connected and check again later.")
         with tempfile.TemporaryDirectory() as directory:
@@ -425,8 +462,12 @@ def run(req):
 
 
 if __name__ == "__main__":
+    if os.name != "nt":
+        os.umask(0o077)
     if "--check" in sys.argv:
         assert FUSE.is_file() and FINAL.is_file() and ci.CI_VERSION == "2.1"
+        if os.name != "nt":
+            subprocess.run([FUSE, "--help"], capture_output=True, check=True)
         sys.exit(0)
     try:
         response = run(json.load(sys.stdin.buffer))

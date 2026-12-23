@@ -18,6 +18,9 @@ tiny_http = "0.12"
 [target.'cfg(windows)'.dependencies]
 windows-sys = {version="0.61",features= ["Win32_Storage_FileSystem"] }
 
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = "1"
+
 [profile.release.build-override]
 opt-level = 1
 debug = true

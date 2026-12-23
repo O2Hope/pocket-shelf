@@ -1,5 +1,6 @@
 events==0.4
 pyctr==0.5.1
 pyinstaller==6.22.3
-pywin32==312
+pywin32==312 ; sys_platform == 'win32'
+keyring>=25 ; sys_platform != 'win32'
 setuptools==80.10.2

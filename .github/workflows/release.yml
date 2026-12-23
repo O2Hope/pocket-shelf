@@ -1,0 +1,91 @@
+name: Desktop
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bundle: nsis
+            file: Windows-x64.exe
+            ext: exe
+          - os: macos-latest
+            bundle: dmg
+            file: macOS-arm64-beta.dmg
+            ext: dmg
+          - os: ubuntu-22.04
+            bundle: appimage
+            file: Linux-x64-beta.AppImage
+            ext: AppImage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libarchive-tools libfuse2
+      - run: npm ci
+      - if: runner.os == 'Windows'
+        run: npm run test:ui
+      - run: node installer/build.mjs
+      - name: Test installer with synthetic cards
+        shell: bash
+        run: |
+          python=src-tauri/target/quick/env/bin/python
+          if [[ "$RUNNER_OS" == Windows ]]; then python=src-tauri/target/quick/env/Scripts/python.exe; fi
+          "$python" -B installer/test_worker.py
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - name: Build desktop package
+        run: npm run tauri -- build --bundles ${{ matrix.bundle }}
+      - name: Stage download
+        shell: bash
+        run: |
+          mkdir downloads
+          cp src-tauri/target/release/bundle/${{ matrix.bundle }}/*.${{ matrix.ext }} downloads/Pocket-Shelf-${{ matrix.file }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.bundle }}
+          path: downloads/*
+          if-no-files-found: error
+  prerelease:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloads
+          merge-multiple: true
+      - name: Publish complete preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        working-directory: downloads
+        run: |
+          test -s Pocket-Shelf-Windows-x64.exe
+          test -s Pocket-Shelf-macOS-arm64-beta.dmg
+          test -s Pocket-Shelf-Linux-x64-beta.AppImage
+          sha256sum Pocket-Shelf-* > SHA256SUMS
+          tag="preview-$GITHUB_RUN_ID"
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --draft --title "Pocket Shelf preview #$GITHUB_RUN_NUMBER" --notes "Automated build of $GITHUB_SHA. macOS (Apple silicon) and Linux (x64) are beta. Packages lack publisher certificates. Physical SD and console checks are not part of CI." Pocket-Shelf-* SHA256SUMS
+          gh release edit "$tag" --draft=false --prerelease

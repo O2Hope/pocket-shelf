@@ -333,7 +333,8 @@ export function QuickSD({
             <>
               <p>
                 {prepared} prepared · Pending on your 3DS. Safely eject the SD
-                in Windows. Insert it with the console off, then turn it on.
+                on your computer. Insert it with the console off, then turn it
+                on.
               </p>
               <button className="primary wide" onClick={() => go("launch")}>
                 Show the console step
@@ -360,7 +361,7 @@ export function QuickSD({
             <>
               <p>
                 Confirm that the games appear and open on your console. Pocket
-                Shelf can’t check this from Windows.
+                Shelf can’t check this from your computer.
               </p>
               <button
                 className="primary wide"

@@ -99,7 +99,9 @@ export function SetupGuide({
   initialFiles: boolean;
 }) {
   const [profile, showProfile] = useState(initialFiles);
-  const folder = path.replaceAll("/", "\\") + "gm9\\out";
+  const folder = path.startsWith("/")
+    ? path.replace(/\/$/, "") + "/gm9/out"
+    : path.replaceAll("/", "\\") + "gm9\\out";
   const section = useRef<HTMLElement>(null);
   function changeStep(next: boolean) {
     showProfile(next);
@@ -206,7 +208,8 @@ export function SetupGuide({
             </p>
           </details>
           <small>
-            Profiles are checked against the SD and protected by Windows.
+            Profiles are checked against the SD and protected by your system
+            account.
           </small>
           {path && (
             <>

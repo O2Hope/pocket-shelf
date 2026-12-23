@@ -114,17 +114,30 @@ pub async fn quick_sd(
     .map_err(err)?
 }
 
-#[cfg(not(test))]
+#[cfg(all(not(test), unix))]
+const BINARY: &[u8] = include_bytes!("../target/quick/worker");
+#[cfg(all(not(test), windows))]
 const BINARY: &[u8] = include_bytes!("../target/quick/worker.exe");
 #[cfg(test)]
 const BINARY: &[u8] = &[];
 
 fn run(request: &Value, notify: impl Fn(Value)) -> Result<Value> {
     let dir = std::env::temp_dir().join(format!("pocket-{}", random_id()));
-    fs::create_dir(&dir).map_err(err)?;
-    let exe = dir.join("PocketInstall.exe");
+    let mut builder = fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    builder.create(&dir).map_err(err)?;
+    let exe = dir.join(format!("PocketInstall{}", std::env::consts::EXE_SUFFIX));
     let result = (|| {
         fs::write(&exe, BINARY).map_err(err)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&exe, fs::Permissions::from_mode(0o700)).map_err(err)?;
+        }
         let mut command = Command::new(&exe);
         #[cfg(windows)]
         {

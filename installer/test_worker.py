@@ -73,15 +73,22 @@ class CardTests(unittest.TestCase):
         source.mkdir()
         for file in ("boot9.bin", "movable.sed"):
             (source / file).write_bytes(b"synthetic sample")
+        if sys.platform != "win32":
+            vault = Mock()
+            vault.get_password.return_value = None
+            self.enterContext(patch.object(worker, "Vault", return_value=vault))
         profile = self.sd.parent / "profile"
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
             profile.write_bytes(worker.credentials(profile, source, Path(first)))
+            self.assertNotIn(b"synthetic sample", profile.read_bytes())
+            if sys.platform != "win32":
+                vault.get_password.return_value = vault.set_password.call_args.args[2]
             worker.credentials(profile, None, Path(second))
             self.assertEqual((Path(second) / "movable.sed").read_bytes(), b"synthetic sample")
 
     def test_packaged_setup(self):
         req = dict(self.req, token=None)
-        result = subprocess.run([BUILD / "worker.exe"], input=json.dumps(req).encode(),
+        result = subprocess.run([BUILD / ("worker.exe" if sys.platform == "win32" else "worker")], input=json.dumps(req).encode(),
                                 capture_output=True, check=True)
         self.assertEqual(json.loads(result.stdout), {"result": {"setup": True}})
 

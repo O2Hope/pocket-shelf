@@ -106,11 +106,17 @@ pub(crate) fn list_drives() -> Vec<Drive> {
     {
         windows_drives()
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
     {
-        Vec::new()
+        unix_drives::linux()
+    }
+    #[cfg(target_os = "macos")]
+    {
+        unix_drives::macos()
     }
 }
+#[cfg(any(test, unix))]
+mod unix_drives;
 #[cfg(windows)]
 fn windows_drives() -> Vec<Drive> {
     use std::ptr::null_mut;
