@@ -16,9 +16,9 @@ jobs:
             bundle: nsis
             file: Windows-x64.exe
             ext: exe
-          - os: macos-15
+          - os: macos-15-intel
             bundle: dmg
-            file: macOS-arm64-beta.dmg
+            file: macOS-x64-beta.dmg
             ext: dmg
           - os: ubuntu-22.04
             bundle: appimage
@@ -27,14 +27,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
@@ -98,7 +98,7 @@ jobs:
           Start-Sleep -Seconds 8
           if ($app.HasExited) { throw "App exited unexpectedly" }
           Stop-Process -Id $app.Id
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.bundle }}
           path: downloads/*
@@ -110,7 +110,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: downloads
           merge-multiple: true
@@ -121,9 +121,9 @@ jobs:
         working-directory: downloads
         run: |
           test -s Pocket-Shelf-Windows-x64.exe
-          test -s Pocket-Shelf-macOS-arm64-beta.dmg
+          test -s Pocket-Shelf-macOS-x64-beta.dmg
           test -s Pocket-Shelf-Linux-x64-beta.AppImage
           sha256sum Pocket-Shelf-* > SHA256SUMS
           tag="preview-$GITHUB_RUN_ID"
-          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --draft --title "Pocket Shelf preview #$GITHUB_RUN_NUMBER" --notes "Automated build of $GITHUB_SHA. macOS (Apple silicon) and Linux (x64) are beta. Packages lack publisher certificates. Physical SD and console checks are not part of CI." Pocket-Shelf-* SHA256SUMS
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --draft --title "Pocket Shelf preview #$GITHUB_RUN_NUMBER" --notes "Automated build of $GITHUB_SHA. macOS (Intel, Rosetta on Apple silicon) and Linux (x64) are beta. Packages lack publisher certificates. Physical SD and console checks are not part of CI." Pocket-Shelf-* SHA256SUMS
           gh release edit "$tag" --draft=false --prerelease

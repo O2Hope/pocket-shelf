@@ -12,7 +12,7 @@ Browse your Nintendo 3DS collection by cover, check what fits on your SD card an
 | Platform | Channel | Install |
 | --- | --- | --- |
 | [Windows x64](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-Windows-x64.exe) | Stable | Run the installer. Requires WebView2. |
-| [macOS on Apple silicon](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-macOS-arm64-beta.dmg) | Beta | Open the disk image and drag Pocket Shelf to Applications. |
+| [macOS x64](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-macOS-x64-beta.dmg) | Beta | Open the disk image and drag Pocket Shelf to Applications. Apple silicon requires [Rosetta](https://support.apple.com/en-us/102527) on supported macOS versions. |
 | [Linux x64](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-Linux-x64-beta.AppImage) | Beta | Make the AppImage executable in file properties, then launch it. Install FUSE 2 if needed. |
 
 Packages lack verified publisher certificates and Apple notarization. Windows or macOS may warn or block launch. Check the source and compare the file’s SHA-256 with [SHA256SUMS](https://github.com/O2Hope/pocket-shelf/releases/latest/download/SHA256SUMS). Keep system protections enabled. Previews are available separately on the [releases page](https://github.com/O2Hope/pocket-shelf/releases).

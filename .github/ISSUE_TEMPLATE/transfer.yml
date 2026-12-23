@@ -19,7 +19,8 @@ body:
       label: Platform
       options:
         - Windows (x64)
-        - macOS (Apple silicon)
+        - macOS (Intel)
+        - macOS (Apple silicon with Rosetta)
         - Linux (x64)
         - Other or built from source
     validations:
