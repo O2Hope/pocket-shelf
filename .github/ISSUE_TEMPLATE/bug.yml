@@ -1,0 +1,54 @@
+name: Report a bug
+description: Report a problem with installation, startup, the library or the interface.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This is public. For a security vulnerability, use [private reporting](https://github.com/O2Hope/pocket-shelf/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Pocket Shelf version or preview tag
+      placeholder: "v1.0.0 or preview-12345"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options:
+        - Windows (x64)
+        - macOS (Apple silicon)
+        - Linux (x64)
+        - Other or built from source
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS version and architecture
+      placeholder: "For example, Windows 11 x64 or Ubuntu 24.04 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with opening the app or installer. Use sample file names.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: What did you expect to happen? Include any redacted error message.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed private paths, IP addresses, QR codes, transfer links and console identifiers. I have not attached games, keys, profiles, databases or backups.
+          required: true

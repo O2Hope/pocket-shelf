@@ -1,0 +1,67 @@
+name: SD card or Wi-Fi problem
+description: Report a transfer, setup, finalization or recovery problem.
+title: "[Transfer] "
+labels: [bug, transfer]
+body:
+  - type: markdown
+    attributes:
+      value: This is public. For a security vulnerability, use [private reporting](https://github.com/O2Hope/pocket-shelf/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Pocket Shelf version or preview tag
+      placeholder: "v1.0.0 or preview-12345"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options:
+        - Windows (x64)
+        - macOS (Apple silicon)
+        - Linux (x64)
+        - Other or built from source
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: OS version and architecture
+      placeholder: "For example, Windows 11 x64 or Ubuntu 24.04 x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Affected workflow
+      options:
+        - SD detection or setup
+        - Install on SD
+        - Recovery or finalization
+        - Copy for FBI
+        - FBI via saved address
+        - FBI via QR code
+    validations:
+      required: true
+  - type: textarea
+    id: stage
+    attributes:
+      label: Last successful step and error
+      description: What did you do and where did progress stop? Include the redacted message. Leave backups and interrupted batches intact.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Card or network details
+      description: For SD include format and free space. For Wi-Fi include the FBI version and whether it received the file. Omit network addresses.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed private paths, IP addresses, QR codes, transfer links and console identifiers. I have not attached games, keys, profiles, databases or backups.
+          required: true

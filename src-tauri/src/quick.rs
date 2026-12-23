@@ -123,13 +123,16 @@ const BINARY: &[u8] = &[];
 
 fn run(request: &Value, notify: impl Fn(Value)) -> Result<Value> {
     let dir = std::env::temp_dir().join(format!("pocket-{}", random_id()));
-    let mut builder = fs::DirBuilder::new();
     #[cfg(unix)]
     {
         use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
+        fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&dir)
+            .map_err(err)?;
     }
-    builder.create(&dir).map_err(err)?;
+    #[cfg(windows)]
+    fs::create_dir(&dir).map_err(err)?;
     let exe = dir.join(format!("PocketInstall{}", std::env::consts::EXE_SUFFIX));
     let result = (|| {
         fs::write(&exe, BINARY).map_err(err)?;

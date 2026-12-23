@@ -1,10 +1,10 @@
 # Working on Pocket Shelf
 
-Pocket Shelf is a Windows desktop app for browsing local Nintendo 3DS `.cia` files and transferring selected games to an SD card or FBI over Wi-Fi. See [PRODUCT.md](PRODUCT.md) for scope, [DESIGN.md](DESIGN.md) for the visual direction and [README.md](README.md) for setup and device workflows.
+Pocket Shelf is a desktop app for Windows, macOS and Linux for browsing local Nintendo 3DS `.cia` files and transferring selected games to an SD card or FBI over Wi-Fi. See [PRODUCT.md](PRODUCT.md) for scope, [DESIGN.md](DESIGN.md) for the visual direction and [README.md](README.md) for setup and device workflows.
 
 ## Run and verify
 
-Run commands from the repository root in PowerShell. Use Node 24 and the Windows Tauri prerequisites listed in the README. Run `npm ci` on a fresh checkout.
+Run commands from the repository root in PowerShell. Use Node 24 and the platform Tauri prerequisites listed in the README. Run `npm ci` on a fresh checkout.
 
 | Task | Command | What to check |
 | --- | --- | --- |

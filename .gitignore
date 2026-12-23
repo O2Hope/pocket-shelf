@@ -27,6 +27,17 @@ node_modules/
 *.[cC][iI][aA]
 *.3ds
 *.nds
+*.3dsx
+*.sed
+*.exefs
+*.profile
+boot9*.bin
+seeddb.bin
+cifinish.bin
+*.sav
+*.AppImage
+*.dmg
+**/__pycache__/
 *.sqlite
 *.sqlite3
 *.sqlite-*

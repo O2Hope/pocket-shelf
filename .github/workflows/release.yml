@@ -16,7 +16,7 @@ jobs:
             bundle: nsis
             file: Windows-x64.exe
             ext: exe
-          - os: macos-latest
+          - os: macos-15
             bundle: dmg
             file: macOS-arm64-beta.dmg
             ext: dmg
@@ -41,7 +41,7 @@ jobs:
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libarchive-tools libfuse2
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libarchive-tools libfuse2 xvfb
       - run: npm ci
       - if: runner.os == 'Windows'
         run: npm run test:ui
@@ -53,6 +53,8 @@ jobs:
           if [[ "$RUNNER_OS" == Windows ]]; then python=src-tauri/target/quick/env/Scripts/python.exe; fi
           "$python" -B installer/test_worker.py
       - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - if: runner.os == 'macOS'
+        run: echo 'APPLE_SIGNING_IDENTITY=-' >> "$GITHUB_ENV"
       - name: Build desktop package
         run: npm run tauri -- build --bundles ${{ matrix.bundle }}
       - name: Stage download
@@ -60,6 +62,42 @@ jobs:
         run: |
           mkdir downloads
           cp src-tauri/target/release/bundle/${{ matrix.bundle }}/*.${{ matrix.ext }} downloads/Pocket-Shelf-${{ matrix.file }}
+      - name: Verify disk image and launch packaged app
+        if: runner.os == 'macOS'
+        run: |
+          dmg=$(echo downloads/*.dmg)
+          hdiutil verify "$dmg"
+          volume="$RUNNER_TEMP/PocketShelf"
+          hdiutil attach -readonly -nobrowse -mountpoint "$volume" "$dmg"
+          trap 'hdiutil detach "$volume"' EXIT
+          app="$volume/Pocket Shelf.app"
+          codesign --verify --deep "$app"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          "$app/Contents/MacOS/$exe" &
+          pid=$!
+          sleep 8
+          kill -0 "$pid"
+          kill "$pid"
+          wait "$pid" || true
+      - name: Check AppImage startup
+        if: runner.os == 'Linux'
+        run: |
+          chmod +x downloads/*.AppImage
+          status=0
+          xvfb-run -a timeout 15s downloads/*.AppImage --appimage-extract-and-run || status=$?
+          test "$status" = 124
+      - name: Check Windows installer and startup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem downloads/*.exe).FullName
+          $dest = Join-Path $env:RUNNER_TEMP 'ShelfTest'
+          $setup = Start-Process -FilePath $installer -ArgumentList '/S',"/D=$dest" -PassThru -Wait -WindowStyle Hidden
+          if ($setup.ExitCode -ne 0) { throw "Installation failed" }
+          $app = Start-Process -FilePath "$dest/pocket-shelf.exe" -WindowStyle Hidden -PassThru
+          Start-Sleep -Seconds 8
+          if ($app.HasExited) { throw "App exited unexpectedly" }
+          Stop-Process -Id $app.Id
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.bundle }}

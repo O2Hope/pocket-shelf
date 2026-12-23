@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/O2Hope/pocket-shelf/security/advisories/new
+    about: Keep sensitive reports out of public issues.
+  - name: Setup and recovery guide
+    url: https://github.com/O2Hope/pocket-shelf/blob/main/docs/guide.md
+    about: Read the instructions before changing an interrupted SD batch.

@@ -1,4 +1,5 @@
 use super::{check_setup, Drive, Path};
+#[cfg(any(test, target_os = "linux"))]
 use serde_json::Value;
 
 fn drive(

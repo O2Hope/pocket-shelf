@@ -1,0 +1,30 @@
+name: Suggest a feature
+description: Describe a change that would improve your workflow.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Give an example of how you would use the change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround or alternatives
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed private paths, IP addresses, QR codes, transfer links and console identifiers. I have not attached games, keys, profiles, databases or backups.
+          required: true

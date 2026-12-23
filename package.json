@@ -1,7 +1,9 @@
 {
   "name": "pocket-shelf",
   "version": "1.0.0",
-  "description": "",
+  "description": "Manage a local Nintendo 3DS library and transfer CIA files over SD or Wi-Fi.",
+  "license": "MIT",
+  "private": true,
   "scripts": {
     "test": "cargo test --manifest-path src-tauri/Cargo.toml",
     "dev": "vite",

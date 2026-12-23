@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pocket Shelf · A desktop library for Nintendo 3DS</title>
+    <meta
+      name="description"
+      content="Organize local 3DS CIA files by cover, see what fits on your SD card and send games to FBI over Wi-Fi. Download Pocket Shelf for Windows, macOS and Linux."
+    />
+    <meta name="theme-color" content="#edf8ff" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="shelf.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"
+          ><img src="icon.svg" width="42" height="42" alt="" />Pocket Shelf</a
+        >
+        <a href="#guide">Quick start</a
+        ><a class="button" href="https://github.com/O2Hope/pocket-shelf"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Your 3DS library,<br />ready to go.</h1>
+          <p>
+            Browse local CIA files by cover, see what fits on your SD card and
+            send a batch to your 3DS over Wi-Fi.
+          </p>
+          <div class="downloads" id="downloads">
+            <a
+              class="button primary"
+              href="https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-Windows-x64.exe"
+              ><svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4" />
+              </svg>
+              Download for Windows <small>x64</small></a
+            >
+            <a
+              class="button"
+              href="https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-macOS-arm64-beta.dmg"
+              >macOS <small>Beta</small></a
+            >
+            <a
+              class="button"
+              href="https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-Linux-x64-beta.AppImage"
+              >Linux <small>Beta</small></a
+            >
+          </div>
+          <div class="note">
+            Apple silicon · Linux x64 ·
+            <a href="https://github.com/O2Hope/pocket-shelf#downloads"
+              >Install notes</a
+            >
+          </div>
+        </div>
+        <div
+          class="demo"
+          role="region"
+          aria-label="Interactive library example"
+        >
+          <div class="bar">
+            <h2>Library <small>3</small></h2>
+            <button id="all">Select all</button>
+          </div>
+          <div class="sample">
+            <span>Sample SD</span><output id="space">2.75 GB left</output>
+          </div>
+          <div class="track"><div id="used"></div></div>
+          <div class="games">
+            <button data-size="768" aria-pressed="true">
+              <span class="cover">
+                <svg viewBox="0 0 160 180" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="a" x2="0" y2="1">
+                      <stop stop-color="#3989ea" />
+                      <stop offset="1" stop-color="#99fff4" />
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#a)" d="M0 0h160v180H0z" />
+                  <circle cx="47" cy="53" r="25" fill="#fff2ad" />
+                  <path
+                    fill="#fff"
+                    d="M0 73h66Q65 61 50 62Q42 43 20 60Q7 55 0 65M99 48h61V35q-14-10-23 1-15-8-23 6-13-2-15 6"
+                  />
+                  <path
+                    fill="#3564ae"
+                    d="m-30 160 73-80 13 9 37-46 90 116v30H-30"
+                  />
+                  <path fill="#709fe5" d="m93 43-19 70-58 46-11-1z" />
+                  <path
+                    fill="white"
+                    d="m93 43 32 41-18-8-3 11-16-15-8 11-7-7-17 13z"
+                  />
+                  <path fill="#1b9796" d="M0 95q52 52 160 27v58H0" />
+                  <path fill="#105279" d="M0 176q41-49 160-77v81H0" />
+                  <path
+                    id="pine"
+                    fill="#123f61"
+                    d="m23 95-14 31h6L4 146h9L0 166h46l-14-20h9l-11-20h6z"
+                  />
+                  <use href="#pine" transform="translate(121 -7)" />
+                  <use href="#pine" transform="translate(96 46) scale(.72)" />
+                  <path
+                    fill="#9cffff"
+                    d="M45 180q17-12 53-18T87 144q-16-6 20-16-24 12-6 15 48 12 5 24l-29 13z"
+                  /></svg></span
+              >Alpine<span class="size">768 MB</span>
+            </button>
+            <button data-size="512" aria-pressed="true">
+              <span class="cover">
+                <svg viewBox="0 0 160 180" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="b" x2="0" y2="1">
+                      <stop stop-color="#25175d" />
+                      <stop offset=".55" stop-color="#9c54de" />
+                      <stop offset="1" stop-color="#ffaf92" />
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#b)" d="M0 0h160v180H0z" />
+                  <g fill="white">
+                    <path
+                      id="star"
+                      d="M24 20l3 10 9 3-9 2-3 11-3-11-9-2 9-3z"
+                    />
+                    <use href="#star" transform="translate(86 50) scale(.55)" />
+                    <use
+                      href="#star"
+                      transform="translate(131 53) scale(.75)"
+                    />
+                    <circle cx="92" cy="19" r="2" />
+                    <circle cx="43" cy="97" r="2" />
+                    <circle cx="16" cy="79" r="2" />
+                  </g>
+                  <circle cx="67" cy="64" r="32" fill="#ffdf91" />
+                  <path
+                    d="M38 67q-42 34 40 0t17-14"
+                    stroke="#fff5d1"
+                    stroke-width="5"
+                    fill="none"
+                  />
+                  <path
+                    fill="#67359e"
+                    d="m0 110 30 17 23-18 10 6 44-28 36 24 17-9v78H0"
+                  />
+                  <path fill="#291753" d="m0 113 80 13 80-14v68H0" />
+                  <path
+                    fill="#ea83cd"
+                    d="M27 180q111-30 62-44t28-20q-50 9-17 17t-4 47"
+                  />
+                  <path
+                    stroke="#fff"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    d="m63 153 22-8m-41 19-22 10m84-18-2 11"
+                  /></svg></span
+              >Moon Rally<span class="size">512 MB</span>
+            </button>
+            <button data-size="256" aria-pressed="false">
+              <span class="cover">
+                <svg viewBox="0 0 160 180" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="c" x2="0" y2="1">
+                      <stop stop-color="#3ce4d7" />
+                      <stop offset="1" stop-color="#00529a" />
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#c)" d="M0 0h160v180H0z" />
+                  <path
+                    fill="#fff"
+                    opacity=".19"
+                    d="M52 0h40L0 134V85m118-85h14L36 142z"
+                  />
+                  <g stroke="#cbffff" fill="none" stroke-width="2">
+                    <circle cx="40" cy="52" r="7" />
+                    <circle cx="53" cy="30" r="4" />
+                    <circle cx="26" cy="64" r="3" />
+                  </g>
+                  <path d="M102 83q43-43 34-7 13 40-34 19" fill="#ff9758" />
+                  <ellipse cx="75" cy="87" rx="43" ry="29" fill="#ff7b37" />
+                  <path
+                    d="M55 62q17 25 0 51l15 3q16-29 0-58M90 60q-10 27 0 54l10-3q-10-27 1-47"
+                    fill="#fffbe1"
+                  />
+                  <circle cx="47" cy="81" r="5" fill="#19395b" />
+                  <path d="M0 140q50-8 87 16l73-32v56H0" fill="#083d7a" />
+                  <g fill="none" stroke-linecap="round" stroke-width="10">
+                    <path
+                      d="M23 180v-65m0 25q22 1 22-11m-22 24Q3 153 4 131m129 45v-61m0 30q18 0 18-18m-18 30q-25 0-25-21"
+                      stroke="#ff7875"
+                    />
+                    <path
+                      d="M57 180v-31m0 24q17 0 17-15m55 22 22-25"
+                      stroke="#ffc95b"
+                    />
+                  </g></svg></span
+              >Coral<span class="size">256 MB</span>
+            </button>
+          </div>
+          <div class="tray">
+            <output id="total">2 selected · 1.25 GB</output
+            ><button id="clear">Clear</button>
+          </div>
+        </div>
+      </section>
+      <section id="guide">
+        <h2>From shelf to console</h2>
+        <p>
+          Add a folder or drop your own CIA files into the app. Check the covers
+          you want, then choose a transfer method.
+        </p>
+        <details open>
+          <summary>Copy a batch to SD</summary>
+          <p>
+            Choose <b>Install on SD → Copy for FBI</b>. Each batch gets its own
+            numbered folder. Eject the card safely, insert it with the console
+            off and open the folder in FBI to install.
+          </p>
+        </details>
+        <details>
+          <summary>Send over Wi-Fi</summary>
+          <p>
+            Connect both devices to a trusted network. Choose
+            <b>Send to 3DS</b> and open Remote Install in FBI. Scan the QR code
+            or enter your console’s address in Pocket Shelf. Confirm
+            installation in FBI.
+          </p>
+        </details>
+        <details>
+          <summary>Use guided SD installation</summary>
+          <p>
+            Back up the entire card first. This method writes to title databases
+            and requires your own console profile. Follow the
+            <a
+              href="https://github.com/O2Hope/pocket-shelf/blob/main/docs/guide.md#install-on-sd"
+              >setup guide</a
+            >, then finish on your 3DS with Homebrew Launcher.
+          </p>
+        </details>
+        <p class="note">
+          No games or console keys included. Real SD and console tests remain
+          unverified.
+          <a href="https://github.com/O2Hope/pocket-shelf/releases"
+            >Releases and checksums</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div>Independent project · Unaffiliated with Nintendo</div>
+      <a href="https://github.com/O2Hope/pocket-shelf/issues/new/choose"
+        >Report an issue</a
+      ><a href="https://github.com/O2Hope/pocket-shelf/blob/main/LICENSE"
+        >MIT license</a
+      >
+    </footer>
+  </body>
+</html>
