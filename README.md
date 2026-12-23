@@ -5,7 +5,7 @@
 
 **Pre-install Nintendo 3DS games directly onto your SD card from your PC.** Pick a batch by cover, check available space and choose **Install on SD**. Finish the whole batch once on your 3DS with `custom-install-finalize`. [Read the setup guide](docs/guide.md#install-on-sd).
 
-**[Visit the website](https://o2hope.github.io/pocket-shelf/)** · [User guide](docs/guide.md) · [Release notes](https://github.com/O2Hope/pocket-shelf/releases) · [Report a problem](https://github.com/O2Hope/pocket-shelf/issues/new/choose)
+**[Visit the website](https://o2hope.github.io/pocket-shelf/)** · [Step-by-step user guide](https://o2hope.github.io/pocket-shelf/guide.html) · [Local guide](docs/guide.md) · [Release notes](https://github.com/O2Hope/pocket-shelf/releases) · [Report a problem](https://github.com/O2Hope/pocket-shelf/issues/new/choose)
 
 ## PC pre-installation vs. FBI over Wi-Fi
 

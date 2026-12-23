@@ -1,0 +1,275 @@
+main {
+  width: min(1100px, 92%);
+  margin: 0 auto 72px;
+  overflow-wrap: anywhere;
+}
+.opening {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px 0;
+}
+.opening img {
+  width: 31%;
+  height: auto;
+}
+h1 {
+  font-size: clamp(36px, 5vw, 60px);
+}
+.opening p {
+  margin-top: 12px;
+  font-size: 20px;
+  max-width: 52ch;
+}
+.manual {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+aside {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 8px;
+}
+aside b {
+  font: 1000 19px Nunito;
+  margin: 22px 0 6px;
+}
+aside b:first-child {
+  margin-top: 0;
+}
+aside a {
+  padding: 6px 10px;
+  text-decoration: none;
+  border-left: 3px solid var(--edge);
+  font-weight: 750;
+}
+aside a:hover,
+aside a:focus-visible {
+  background: white;
+  border-color: #009fd7;
+}
+article {
+  border: 1px solid var(--edge);
+  box-shadow: var(--raised);
+  border-radius: 28px;
+  background: white;
+  padding: 0 clamp(22px, 4vw, 54px);
+  line-height: 1.62;
+}
+section {
+  padding: 38px 0;
+}
+section + section {
+  border-top: 2px dashed var(--edge);
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+h2 span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#008cc2, #00689f);
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 3px #005883;
+  width: 42px;
+  height: 42px;
+  font-size: 25px;
+}
+h3 {
+  font: 950 23px/1.2 Nunito;
+  margin: 30px 0 10px;
+  scroll-margin: 20px;
+}
+:target:is(section, h3) > h2,
+h3:target {
+  color: #006894;
+}
+b {
+  color: #153e63;
+  font-weight: 900;
+}
+code {
+  font: 600 0.9em monospace;
+  background: #eef7ff;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+.systems {
+  margin: 20px 0;
+}
+.systems div {
+  display: grid;
+  grid-template-columns: 145px auto;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 0;
+}
+.systems div + div,
+.routes a + a {
+  border-top: 1px solid #d9e8f1;
+}
+.systems .button {
+  padding: 9px;
+}
+ol {
+  padding-left: 1.6em;
+  color: #36546e;
+}
+li {
+  padding-left: 6px;
+  margin: 12px 0;
+}
+li::marker {
+  color: #0074a3;
+  font-weight: 1000;
+}
+.routes {
+  margin: 18px 0;
+}
+.routes a {
+  display: block;
+  position: relative;
+  padding: 14px 34px 14px 8px;
+  text-decoration: none;
+  color: #406079;
+}
+.routes a:hover {
+  background: #effaff;
+}
+.routes b {
+  display: block;
+  color: #006894;
+  font-size: 19px;
+}
+.routes a::after {
+  content: "›";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  color: #0074a3;
+}
+.warning {
+  margin-top: 20px;
+  background: #fff6dc;
+  color: #714419;
+  border-left: 4px solid #edae35;
+  padding: 16px 20px;
+}
+section > a {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .manual {
+    display: block;
+  }
+  aside {
+    position: static;
+    max-height: none;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 24px;
+    padding: 6px;
+    font-size: 16px;
+  }
+  aside b {
+    grid-column: 1/-1;
+    margin-top: 12px;
+  }
+  .opening {
+    padding: 30px 0 14px;
+  }
+}
+@media (max-width: 650px) {
+  .opening img {
+    display: none;
+  }
+  .opening p {
+    font-size: 17px;
+  }
+  .systems div {
+    display: block;
+  }
+  .systems .button {
+    margin-bottom: 12px;
+  }
+  article {
+    padding: 0 18px;
+    font-size: 16px;
+    border-radius: 20px;
+  }
+  section {
+    padding: 26px 0;
+  }
+  h2 {
+    font-size: 25px;
+    gap: 10px;
+  }
+  h2 span {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 21px;
+  }
+  summary {
+    padding: 14px;
+  }
+  details p {
+    padding: 0 14px 16px;
+  }
+  aside {
+    font-size: 15px;
+  }
+  aside a {
+    padding: 8px;
+  }
+}
+@media (max-width: 370px) {
+  nav .button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}
+@media print {
+  header,
+  footer,
+  aside,
+  .opening img,
+  section > a {
+    display: none;
+  }
+  .manual {
+    display: block;
+  }
+  main {
+    width: 100%;
+  }
+  article {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li {
+    break-inside: avoid;
+  }
+}

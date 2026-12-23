@@ -1,12 +1,14 @@
 # Pocket Shelf user guide
 
+**[Follow the step-by-step guide](https://o2hope.github.io/pocket-shelf/guide.html)** from installing Pocket Shelf to opening your games on the 3DS. For offline use, open [site/guide.html](../site/guide.html) in a browser from your local checkout.
+
 [Download and install](../README.md#downloads) · [Recover an interrupted install](#recover-an-interrupted-sd-installation) · [Report an issue](https://github.com/O2Hope/pocket-shelf/issues/new/choose)
 
 ## Library
 
 Choose a folder or drop individual .cia files. The desktop app scans watched folders recursively at startup and every 6.5 seconds while visible. Stopping a watch keeps the entries. Missing files can be relinked in Game details. Importing files never copies or renames them.
 
-The app reads the title ID from the package header and TMD. It downloads regional catalogs from [3dsdb](https://github.com/hax0kartik/3dsdb) and requests cover images by region and product code from [GameTDB](https://www.gametdb.com/3DS/downloads). Coverage varies. The catalog cache lasts a week. Covers, custom edits, original paths and the saved IP live in the app data directory. Replace artwork with a local JPEG, PNG or WebP under 5 MB. Manual edits survive rescans. Use Refresh to retry missing artwork.
+The app reads the title ID from the package header and TMD. It downloads regional catalogs from [3dsdb](https://github.com/hax0kartik/3dsdb) and requests cover images by region and product code from [GameTDB](https://www.gametdb.com/3DS/downloads). Coverage varies. The catalog cache lasts a week. Covers, custom edits, original paths and the saved IP live in the app data directory. Replace artwork with a local JPEG, PNG or WebP under 5 MB. Manual edits survive rescans. Use **Rescan library** to retry missing artwork.
 
 ## Sending files
 
