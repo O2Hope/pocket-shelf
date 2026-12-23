@@ -1,0 +1,2 @@
+# Pocket Shelf
+The approved middle reference uses pale blue dotted paper, pearl plastic controls, rounded navy lettering, cyan selection rings and checked corners. Keep cover art prominent. A roomy top toolbar and bottom selection strip stay fixed while the collection scrolls. A side panel inspects one title independently of transfer selection. Use Nunito headings and Nunito Sans labels. Distinguish focus, checked, disabled and unavailable. Respect reduced motion.

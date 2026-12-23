@@ -1,0 +1,52 @@
+# Frontend dependencies and generated output
+node_modules/
+/dist/
+/.vite/
+*.tsbuildinfo
+
+# Cargo, Tauri and packaged builds
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+/src-tauri/icons/android/
+/src-tauri/icons/ios/
+/entrega/
+*.exe
+*.msi
+*.pdb
+
+# Tests, local design tools and logs
+/.test-data/
+/.impeccable/
+/coverage/
+/playwright-report/
+/test-results/
+*.log
+
+# Private game files and local library data
+*.[cC][iI][aA]
+*.3ds
+*.nds
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+/catalog.json
+
+# Local configuration and signing keys
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pfx
+*.p12
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

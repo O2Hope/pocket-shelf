@@ -1,0 +1,35 @@
+{
+  "productName": "Pocket Shelf",
+  "version": "1.0.0",
+  "identifier": "app.pocketshelf.desktop",
+  "build": {
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "node installer/build.mjs && npm run dev",
+    "beforeBuildCommand": "node installer/build.mjs && npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Pocket Shelf",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 760,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}
