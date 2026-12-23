@@ -45,7 +45,18 @@ Pocket Shelf blocks normal window closure during quick writes. **Hide** keeps th
 The guide opens automatically for an unconfigured card. On an existing profile, choose **Install on SD → Setup guide**. The check reports nonempty files by name. It cannot verify that the console runs the launcher.
 
 - **Homebrew Launcher.** On an existing Luma3DS setup, check for `boot.3dsx` at the top level of the SD. If missing, extract it from the [official hbmenu release ZIP](https://github.com/devkitPro/3ds-hbmenu/releases/latest) and place it beside the Nintendo 3DS folder. Choose **Refresh drives**. The guide includes [Rosalina instructions](https://github.com/LumaTeam/Luma3DS/wiki/Rosalina) for opening the launcher through Download Play without a HOME Menu icon.
-- **Profile files.** Choose **Check profile files**. If both required files exist under `gm9/out`, choose **Use files from this SD**. Otherwise choose a private folder containing the individual files from your own backup. An `essential.exefs` archive or a SysNAND image alone cannot be selected as a profile. Use **Copy for FBI** if the files are unavailable.
+
+### Import an existing console backup
+
+Use files from the same 3DS that initialized this card. If you used GodMode9 for your backup, see the [official GodMode9 project](https://github.com/d0k3/GodMode9) for general documentation.
+
+1. In **Install on SD → Setup guide**, choose **Check profile files**. Pocket Shelf checks `gm9/out` on the selected card for `movable.sed` and `boot9.bin`. Some games also need `seeddb.bin`.
+2. Choose the source of your backup.
+   - **On the SD card**, choose **Use files from this SD** if the required files are present.
+   - **On your computer**, put copies of the individual files together in one private folder. Choose **Choose profile folder** and select that folder. “Missing here” refers only to the card.
+3. Unlock your system keyring if prompted. Wait for **Profile matched** before reviewing the games. To add `seeddb.bin` later, choose **Update profile** and select the folder containing all three files.
+
+Keep backup files private. If you only have an `essential.exefs` archive or a SysNAND image, keep it intact. Pocket Shelf needs individual files for a profile. You can still use **Copy for FBI** without a profile.
 
 ### Other transfers
 

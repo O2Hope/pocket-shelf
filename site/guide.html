@@ -204,14 +204,39 @@
                 Leave <code>boot.firm</code> alone. Choose
                 <b>Refresh drives</b>.
               </li>
+            </ol>
+            <h3 id="import-backup">Import an existing console backup</h3>
+            <p>
+              Use files from the same 3DS that initialized this card. If you
+              used GodMode9 for your backup, see the
+              <a href="https://github.com/d0k3/GodMode9"
+                >official GodMode9 project</a
+              >
+              for general documentation.
+            </p>
+            <ol>
               <li>
-                Choose <b>Check profile files</b>. You need your console’s
-                <code>movable.sed</code> and <code>boot9.bin</code>, plus
-                <code>seeddb.bin</code> for games that need it. If found in
-                <code>gm9/out</code>, choose <b>Use files from this SD</b>.
-                Otherwise use <b>Choose profile folder</b> for a private folder
-                with the individual files. Unlock your system keyring if
-                prompted.
+                In <b>Install on SD → Setup guide</b>, choose
+                <b>Check profile files</b>. Pocket Shelf checks
+                <code>gm9/out</code> on the selected card for
+                <code>movable.sed</code> and <code>boot9.bin</code>. Some games
+                also need <code>seeddb.bin</code>.
+              </li>
+              <li>
+                <b>Backup on the SD card?</b> If the required files are present,
+                choose <b>Use files from this SD</b>.
+                <br />
+                <b>Backup on your computer?</b> Put copies of the individual
+                files together in one private folder. Choose
+                <b>Choose profile folder</b> and select that folder. “Missing
+                here” refers only to the card.
+              </li>
+              <li>
+                Unlock your system keyring if prompted. Wait for
+                <b>Profile matched</b> before reviewing the games. If you need
+                to add <code>seeddb.bin</code> later, choose
+                <b>Update profile</b>
+                and select the folder containing all three files.
               </li>
             </ol>
             <p>
