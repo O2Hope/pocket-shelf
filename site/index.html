@@ -6,7 +6,7 @@
     <title>Pocket Shelf · A desktop library for Nintendo 3DS</title>
     <meta
       name="description"
-      content="Organize local 3DS CIA files by cover, see what fits on your SD card and send games to FBI over Wi-Fi. Download Pocket Shelf for Windows, macOS and Linux."
+      content="Pre-install Nintendo 3DS games from your PC to an SD card, finish the batch once on your 3DS or send files over Wi-Fi with FBI. Download Pocket Shelf for Windows, macOS and Linux."
     />
     <meta name="theme-color" content="#edf8ff" />
     <link rel="icon" href="icon.svg" />
@@ -28,11 +28,14 @@
     <main>
       <section class="hero">
         <div class="intro">
-          <h1>Your 3DS library,<br />ready to go.</h1>
+          <h1>Pre-install 3DS<br />games on PC.</h1>
           <p>
-            Browse local CIA files by cover, see what fits on your SD card and
-            send a batch to your 3DS over Wi-Fi.
+            Pick games by cover and write them directly to your SD card. Finish
+            the whole batch once on your 3DS.
           </p>
+          <a class="compare" href="#speed"
+            >PC vs. FBI Wi-Fi <span>2m 58s vs. 48m 14s</span> ↓</a
+          >
           <div class="downloads" id="downloads">
             <a
               class="button primary"
@@ -219,6 +222,35 @@
           </div>
         </div>
       </section>
+      <section id="speed" aria-labelledby="speed-heading">
+        <div>
+          <h2 id="speed-heading">PC pre-installation vs. FBI over Wi-Fi</h2>
+          <p class="result"><strong>16.3×</strong> as fast in one test</p>
+          <p>
+            Pocket Shelf uses custom-install to prepare your SD card. Its
+            developer timed the same game on a PC and a New 3DS. Both the
+            fastest PC run and the FBI run used Class 10 UHS-I microSD cards.
+          </p>
+        </div>
+        <figure>
+          <figcaption>Pokémon Ultra Moon · ~3.45 GB</figcaption>
+          <img
+            src="timings.svg"
+            width="600"
+            height="240"
+            alt="PC with Class 10 UHS-I microSD, 2 min 58 s. PC with Class 4 SD, 15 min 15 s. FBI over Wi-Fi on New 3DS with Class 10 UHS-I microSD, 48 min 14 s."
+          />
+        </figure>
+        <p class="note">
+          <b>PC times exclude finalization on the 3DS.</b> Pocket Shelf’s
+          backups and checks can add time. Results vary with your card, reader
+          and network.
+          <a
+            href="https://gbatemp.net/threads/custom-install-install-cias-to-a-nintendo-3ds-sd-card-entirely-on-pc.551496/"
+            >See the original benchmark</a
+          >.
+        </p>
+      </section>
       <section id="guide">
         <h2>From shelf to console</h2>
         <p>
@@ -226,7 +258,22 @@
           you want, then choose a transfer method.
         </p>
         <details open>
-          <summary>Copy a batch to SD</summary>
+          <summary>Pre-install on your PC</summary>
+          <p>
+            Back up the entire SD card first. Choose <b>Install on SD</b> and
+            follow the
+            <a
+              href="https://github.com/O2Hope/pocket-shelf/blob/main/docs/guide.md#install-on-sd"
+              >setup guide</a
+            >
+            for your console profile. Pocket Shelf writes the games and updates
+            the card’s title databases. Safely eject the card, insert it with
+            the console off, then run <b>custom-install-finalize</b> once in
+            Homebrew Launcher for the whole batch.
+          </p>
+        </details>
+        <details>
+          <summary>Copy files to SD for FBI</summary>
           <p>
             Choose <b>Install on SD → Copy for FBI</b>. Each batch gets its own
             numbered folder. Eject the card safely, insert it with the console
@@ -240,17 +287,6 @@
             <b>Send to 3DS</b> and open Remote Install in FBI. Scan the QR code
             or enter your console’s address in Pocket Shelf. Confirm
             installation in FBI.
-          </p>
-        </details>
-        <details>
-          <summary>Use guided SD installation</summary>
-          <p>
-            Back up the entire card first. This method writes to title databases
-            and requires your own console profile. Follow the
-            <a
-              href="https://github.com/O2Hope/pocket-shelf/blob/main/docs/guide.md#install-on-sd"
-              >setup guide</a
-            >, then finish on your 3DS with Homebrew Launcher.
           </p>
         </details>
         <p class="note">

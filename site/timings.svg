@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" role="img" aria-labelledby="title">
+<title id="title">Time to pre-install on PC or install over Wi-Fi with FBI. Shorter bars mean less time. PC times exclude finalization.</title>
+<rect width="600" height="240" rx="20" fill="#f1f9ff"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="23" fill="#153e63">
+<g transform="translate(20 9)">
+ <text y="30">PC · Class 10 UHS-I</text>
+ <text x="560" y="30" text-anchor="end" fill="#006894" font-size="26">2m 58s</text>
+ <rect y="44" width="560" height="15" rx="7.5" fill="#dbeaf4"/>
+ <rect y="44" width="34.444" height="15" rx="7.5" fill="#008bbb"/>
+</g>
+<g transform="translate(20 85)">
+ <text y="30">PC · Class 4</text>
+ <text x="560" y="30" text-anchor="end" fill="#006894" font-size="26">15m 15s</text>
+ <rect y="44" width="560" height="15" rx="7.5" fill="#dbeaf4"/>
+ <rect y="44" width="177.056" height="15" rx="7.5" fill="#38829b"/>
+</g>
+<g transform="translate(20 161)">
+ <text y="30">FBI Wi-Fi · New 3DS · Class 10 UHS-I</text>
+ <text x="560" y="30" text-anchor="end" fill="#006894" font-size="26">48m 14s</text>
+ <rect y="44" width="560" height="15" rx="7.5" fill="#dbeaf4"/>
+ <rect y="44" width="560.000" height="15" rx="7.5" fill="#365c7f"/>
+</g>
+</g>
+</svg>

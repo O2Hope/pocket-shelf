@@ -101,7 +101,7 @@ nav a {
 }
 .hero {
   justify-content: space-between;
-  padding: clamp(60px, 8vw, 118px) 0;
+  padding: clamp(44px, 5vw, 78px) 0;
   gap: 5%;
 }
 .intro {
@@ -126,7 +126,7 @@ p {
   color: #406079;
 }
 .intro p {
-  margin: 20px 0 30px;
+  margin: 18px 0 12px;
   max-width: 415px;
   font-size: 20px;
 }
@@ -290,6 +290,94 @@ button:disabled {
   padding-block: 17px;
   border-top: 1px solid var(--edge);
   font-weight: 900;
+}
+.compare {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-weight: 850;
+  font-size: 16px;
+  text-decoration: none;
+}
+.compare span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  margin-inline: 4px;
+}
+#speed {
+  width: min(1140px, 90%);
+  margin: 0 auto 66px;
+  padding: clamp(20px, 3vw, 42px);
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  align-items: center;
+  gap: 22px 5%;
+  background: linear-gradient(115deg, #eefaff, white 65%);
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  box-shadow: var(--raised);
+  scroll-margin-top: 18px;
+}
+#speed h2 {
+  font-size: clamp(23px, 2vw, 29px);
+}
+.result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 12px 0;
+  color: #006894;
+  font-weight: 900;
+  font-size: 19px;
+}
+.result strong {
+  font: 1000 clamp(52px, 5.6vw, 78px)/1 Nunito;
+  letter-spacing: -0.045em;
+}
+#speed figure {
+  margin: 0;
+  min-width: 0;
+}
+#speed figcaption {
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+}
+#speed img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#speed .note {
+  grid-column: 1/-1;
+  margin: 0;
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+@media (max-width: 900px) {
+  #speed {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-bottom: 44px;
+  }
+}
+@media (max-width: 540px) {
+  .compare {
+    font-size: 14px;
+  }
+  #speed {
+    padding: 18px 14px;
+  }
+  #speed figure {
+    margin-inline: -8px;
+  }
+  #speed figcaption {
+    font-size: 15px;
+  }
+  #speed p:not(.result) {
+    font-size: 15px;
+  }
 }
 #guide {
   max-width: 740px;

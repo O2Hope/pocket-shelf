@@ -3,9 +3,17 @@
 [![Desktop builds](https://github.com/O2Hope/pocket-shelf/actions/workflows/release.yml/badge.svg)](https://github.com/O2Hope/pocket-shelf/actions/workflows/release.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-007cae)](LICENSE)
 
-Browse your Nintendo 3DS collection by cover, check what fits on your SD card and send a batch to your console. Pocket Shelf watches local folders and keeps your files in place. Removing a title from the shelf leaves the original intact.
+**Pre-install Nintendo 3DS games directly onto your SD card from your PC.** Pick a batch by cover, check available space and choose **Install on SD**. Finish the whole batch once on your 3DS with `custom-install-finalize`. [Read the setup guide](docs/guide.md#install-on-sd).
 
 **[Visit the website](https://o2hope.github.io/pocket-shelf/)** · [User guide](docs/guide.md) · [Release notes](https://github.com/O2Hope/pocket-shelf/releases) · [Report a problem](https://github.com/O2Hope/pocket-shelf/issues/new/choose)
+
+## PC pre-installation vs. FBI over Wi-Fi
+
+**16.3× as fast in one published test** · Pokémon Ultra Moon (about 3.45 GB) took **2 min 58 s** to pre-install on a PC versus **48 min 14 s** to install over Wi-Fi with FBI. Both runs used Class 10 UHS-I microSD cards.
+
+[![Elapsed times for Pokémon Ultra Moon. PC with Class 10 UHS-I microSD, 2 min 58 s. PC with Class 4 SD, 15 min 15 s. FBI over Wi-Fi on New 3DS with Class 10 UHS-I microSD, 48 min 14 s.](site/timings.svg)](https://gbatemp.net/threads/custom-install-install-cias-to-a-nintendo-3ds-sd-card-entirely-on-pc.551496/)
+
+Pocket Shelf uses custom-install to prepare your SD card. [Its developer’s benchmark](https://gbatemp.net/threads/custom-install-install-cias-to-a-nintendo-3ds-sd-card-entirely-on-pc.551496/) compared PC pre-installation with FBI over Wi-Fi on a New 3DS. **PC times exclude finalization on the 3DS.** The ratio compares 2,894 seconds with 178 seconds. Pocket Shelf’s own backup and verification steps can add time. Your card, reader and network also affect results.
 
 ## Downloads
 
@@ -19,9 +27,11 @@ Packages lack verified publisher certificates and Apple notarization. Windows or
 
 Linux uses `lsblk` from util-linux for mounted drives, `curl` for cover lookups and an unlocked Secret Service keyring for guided installs. Allow removable volume access on macOS. All builds include the installer helper.
 
-## First transfer
+## Choose a transfer method
 
-1. Choose **Add games** or drop local `.cia` files into the window. Open a cover to inspect it. Tick the corner checkboxes to select a batch.
+Choose **Add games** or drop local `.cia` files into the window. Pocket Shelf watches folders and leaves originals intact when you remove titles. Open a cover to inspect it and tick the corners to select a batch.
+
+1. **Pre-install on PC.** Back up your SD card and choose **Install on SD**. Follow the [guided setup](docs/guide.md#install-on-sd), safely eject the card and run the finalizer once in Homebrew Launcher.
 2. For a simple SD transfer, choose **Install on SD → Copy for FBI**. Eject the card safely and install the numbered batch using FBI on your 3DS.
 3. For Wi-Fi, use **Send to 3DS** and FBI’s Remote Install on the same trusted network. Use a QR code or save the console’s local address. Confirm the installation in FBI. The desktop progress bar measures bytes sent.
 
