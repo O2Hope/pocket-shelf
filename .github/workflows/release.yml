@@ -16,9 +16,9 @@ jobs:
             bundle: nsis
             file: Windows-x64.exe
             ext: exe
-          - os: macos-15-intel
+          - os: macos-15
             bundle: dmg
-            file: macOS-x64-beta.dmg
+            file: macOS-arm64-beta.dmg
             ext: dmg
           - os: ubuntu-22.04
             bundle: appimage
@@ -66,6 +66,8 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           dmg=$(echo downloads/*.dmg)
+          lipo -verify_arch arm64 src-tauri/target/quick/worker
+          lipo -verify_arch arm64 src-tauri/target/quick/bin/save3ds_fuse
           hdiutil verify "$dmg"
           volume="$RUNNER_TEMP/PocketShelf"
           hdiutil attach -readonly -nobrowse -mountpoint "$volume" "$dmg"
@@ -73,6 +75,7 @@ jobs:
           app="$volume/Pocket Shelf.app"
           codesign --verify --deep "$app"
           exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          lipo -verify_arch arm64 "$app/Contents/MacOS/$exe"
           "$app/Contents/MacOS/$exe" &
           pid=$!
           sleep 8
@@ -121,9 +124,9 @@ jobs:
         working-directory: downloads
         run: |
           test -s Pocket-Shelf-Windows-x64.exe
-          test -s Pocket-Shelf-macOS-x64-beta.dmg
+          test -s Pocket-Shelf-macOS-arm64-beta.dmg
           test -s Pocket-Shelf-Linux-x64-beta.AppImage
           sha256sum Pocket-Shelf-* > SHA256SUMS
           tag="preview-$GITHUB_RUN_ID"
-          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --draft --title "Pocket Shelf preview #$GITHUB_RUN_NUMBER" --notes "Automated build of $GITHUB_SHA. macOS (Intel, Rosetta on Apple silicon) and Linux (x64) are beta. Packages lack publisher certificates. Physical SD and console checks are not part of CI." Pocket-Shelf-* SHA256SUMS
+          gh release create "$tag" --target "$GITHUB_SHA" --prerelease --draft --title "Pocket Shelf preview #$GITHUB_RUN_NUMBER" --notes "Automated build of $GITHUB_SHA. macOS (Apple silicon) and Linux (x64) are beta. Packages lack publisher certificates. Physical SD and console checks are not part of CI." Pocket-Shelf-* SHA256SUMS
           gh release edit "$tag" --draft=false --prerelease

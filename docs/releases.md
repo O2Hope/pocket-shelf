@@ -1,6 +1,6 @@
 # Publishing Pocket Shelf
 
-The [Desktop workflow](../.github/workflows/release.yml) checks pull requests and builds native packages on Windows x64, Intel macOS and Linux x64. A push to `main` publishes a uniquely tagged preview only after all three jobs succeed. A failed build leaves the previous downloads in place. Manual test runs build artifacts only.
+The [Desktop workflow](../.github/workflows/release.yml) checks pull requests and builds native packages on Windows x64, Apple silicon macOS (arm64) and Linux x64. A push to `main` publishes a uniquely tagged preview only after all three jobs succeed. A failed build leaves the previous downloads in place. Manual test runs build artifacts only.
 
 ## Promote a tested build
 
