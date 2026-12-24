@@ -7,6 +7,14 @@
 
 **[Visit the website](https://o2hope.github.io/pocket-shelf/)** · [Step-by-step user guide](https://o2hope.github.io/pocket-shelf/guide.html) · [Local guide](docs/guide.md) · [Release notes](https://github.com/O2Hope/pocket-shelf/releases) · [Report a problem](https://github.com/O2Hope/pocket-shelf/issues/new/choose)
 
+<p align="center">
+  <a href="https://o2hope.github.io/pocket-shelf/#library">
+    <img src="docs/library-demo.png" width="606" alt="Pocket Shelf demo with Mario Kart 7 and Ocarina of Time 3D selected, Pokémon X available, and an estimated 960 MB left on the SD card.">
+  </a>
+  <br>
+  <a href="https://o2hope.github.io/pocket-shelf/#library">Try the interactive library</a> · Open a cover for details or tick a corner to see the space estimate change.
+</p>
+
 ## PC pre-installation vs. FBI over Wi-Fi
 
 **16.3× as fast in one published test** · Pokémon Ultra Moon (about 3.45 GB) took **2 min 58 s** to pre-install on a PC versus **48 min 14 s** to install over Wi-Fi with FBI. Both runs used Class 10 UHS-I microSD cards.
@@ -20,10 +28,10 @@ Pocket Shelf uses custom-install to prepare your SD card. [Its developer’s ben
 | Platform | Channel | Install |
 | --- | --- | --- |
 | [Windows x64](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-Windows-x64.exe) | Stable | Run the installer. Requires WebView2. |
-| [macOS x64](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-macOS-x64-beta.dmg) | Beta | Open the disk image and drag Pocket Shelf to Applications. Apple silicon requires [Rosetta](https://support.apple.com/en-us/102527) on supported macOS versions. |
+| [macOS Apple silicon (arm64)](https://github.com/O2Hope/pocket-shelf/releases/download/preview-51488406823/Pocket-Shelf-macOS-arm64-beta.dmg) | Beta | Open the disk image and drag Pocket Shelf to Applications. Use the [Mac preview checksums](https://github.com/O2Hope/pocket-shelf/releases/download/preview-51488406823/SHA256SUMS). |
 | [Linux x64](https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-Linux-x64-beta.AppImage) | Beta | Make the AppImage executable in file properties, then launch it. Install FUSE 2 if needed. |
 
-Packages lack verified publisher certificates and Apple notarization. Windows or macOS may warn or block launch. Check the source and compare the file’s SHA-256 with [SHA256SUMS](https://github.com/O2Hope/pocket-shelf/releases/latest/download/SHA256SUMS). Keep system protections enabled. Previews are available separately on the [releases page](https://github.com/O2Hope/pocket-shelf/releases).
+Packages lack verified publisher certificates and Apple notarization. Windows or macOS may warn or block launch. Check the source and compare the file’s SHA-256 with the Mac preview checksums above or [SHA256SUMS for Windows and Linux](https://github.com/O2Hope/pocket-shelf/releases/latest/download/SHA256SUMS). Keep system protections enabled. Previews are available separately on the [releases page](https://github.com/O2Hope/pocket-shelf/releases).
 
 Linux uses `lsblk` from util-linux for mounted drives, `curl` for cover lookups and an unlocked Secret Service keyring for guided installs. Allow removable volume access on macOS. All builds include the installer helper.
 

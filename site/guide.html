@@ -52,11 +52,16 @@
           <section id="install">
             <h2><span>1</span> Install Pocket Shelf</h2>
             <p>
-              Download the x64 build for your computer. Before opening it,
-              compare its SHA-256 checksum with the
+              Choose your platform below. Before opening the file, compare its
+              SHA-256 checksum with the
+              <a
+                href="https://github.com/O2Hope/pocket-shelf/releases/download/preview-51488406823/SHA256SUMS"
+                >Mac preview checksums</a
+              >
+              or the
               <a
                 href="https://github.com/O2Hope/pocket-shelf/releases/latest/download/SHA256SUMS"
-                >release checksums</a
+                >Windows and Linux checksums</a
               >. These packages are unsigned. Keep system protections enabled.
             </p>
             <div class="systems">
@@ -68,20 +73,19 @@
                 >
                 <p>
                   Run the <code>.exe</code> installer and open Pocket Shelf.
-                  Windows needs WebView2.
+                  Requires Windows x64 and WebView2.
                 </p>
               </div>
               <div>
                 <a
                   class="button"
-                  href="https://github.com/O2Hope/pocket-shelf/releases/latest/download/Pocket-Shelf-macOS-x64-beta.dmg"
+                  href="https://github.com/O2Hope/pocket-shelf/releases/download/preview-51488406823/Pocket-Shelf-macOS-arm64-beta.dmg"
                   >macOS ↓</a
                 >
                 <p>
-                  <small>Beta</small> Open the <code>.dmg</code>, drag Pocket
-                  Shelf into Applications and launch it there. Apple silicon
-                  requires
-                  <a href="https://support.apple.com/en-us/102527">Rosetta</a>.
+                  <small>Beta</small> On a Mac with Apple silicon (M-series),
+                  open the <code>.dmg</code>, drag Pocket Shelf into
+                  Applications and launch it there.
                 </p>
               </div>
               <div>
@@ -91,8 +95,9 @@
                   >Linux ↓</a
                 >
                 <p>
-                  <small>Beta</small> In file properties, allow the AppImage to
-                  run as a program, then open it. Install FUSE 2 if needed.
+                  <small>Beta</small> On Linux x64, open file properties and
+                  allow the AppImage to run as a program, then open it. Install
+                  FUSE 2 if needed.
                 </p>
               </div>
             </div>
