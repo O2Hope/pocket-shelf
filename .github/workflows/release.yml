@@ -66,8 +66,8 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           dmg=$(echo downloads/*.dmg)
-          lipo -verify_arch arm64 src-tauri/target/quick/worker
-          lipo -verify_arch arm64 src-tauri/target/quick/bin/save3ds_fuse
+          lipo src-tauri/target/quick/worker -verify_arch arm64
+          lipo src-tauri/target/quick/bin/save3ds_fuse -verify_arch arm64
           hdiutil verify "$dmg"
           volume="$RUNNER_TEMP/PocketShelf"
           hdiutil attach -readonly -nobrowse -mountpoint "$volume" "$dmg"
@@ -75,7 +75,7 @@ jobs:
           app="$volume/Pocket Shelf.app"
           codesign --verify --deep "$app"
           exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
-          lipo -verify_arch arm64 "$app/Contents/MacOS/$exe"
+          lipo "$app/Contents/MacOS/$exe" -verify_arch arm64
           "$app/Contents/MacOS/$exe" &
           pid=$!
           sleep 8
